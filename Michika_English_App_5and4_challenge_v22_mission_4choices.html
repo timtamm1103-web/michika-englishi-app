@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>みちかの英検 5級＋4級チャレンジ Ver.5</title>
+<style>
+:root{
+  --pink:#f6b8ce; --rose:#e889ab; --cream:#fffaf7; --lav:#ddd4f4;
+  --blue:#cfeaf3; --mint:#d9eee4; --ink:#5c5260; --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 10%, #fff 0 55px, transparent 56px),
+    radial-gradient(circle at 88% 18%, #fff 0 42px, transparent 43px),
+    linear-gradient(135deg,#fff7fa 0%,#fffdf8 48%,#f6fbfc 100%);
+}
+button{
+  font:inherit; border:0; cursor:pointer; color:var(--ink);
+  -webkit-tap-highlight-color:transparent;
+}
+#home,#quiz{max-width:760px;margin:0 auto;padding:28px 20px 40px}
+#home{text-align:center}
+h1{
+  margin:10px 0 4px;font-size:clamp(28px,6vw,44px);letter-spacing:.03em;
+  color:#6b5b70;text-shadow:0 2px 0 #fff;
+}
+.subtitle{font-size:15px;color:#9b8793;margin-bottom:22px}
+.card,.quiz-card{
+  background:rgba(255,255,255,.9);border:2px solid #f1dce5;
+  border-radius:28px;padding:22px;box-shadow:0 10px 30px rgba(130,100,120,.10);
+}
+.menu{display:grid;gap:14px}
+.menu button{
+  min-height:76px;border-radius:22px;text-align:left;padding:14px 18px;
+  background:linear-gradient(135deg,#fff,#fff5f8);border:2px solid #f2d4df;
+  box-shadow:0 5px 12px rgba(150,110,130,.08);font-weight:700;font-size:20px;
+  transition:transform .12s ease;
+}
+.menu button:active{transform:scale(.98)}
+#quiz .topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;
+}
+#progress{
+  background:#fff;border:2px solid #eadde8;border-radius:999px;padding:8px 14px;
+  font-weight:800;color:#7d6979;
+}
+#qtype{font-weight:800;color:#c87598;font-size:17px;margin-bottom:8px}
+#question{
+  font-size:clamp(23px,5vw,32px);font-weight:800;line-height:1.45;text-align:center;
+  margin:10px 0 12px;color:#5e5360;
+}
+#jp{
+  min-height:62px;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(24px,5vw,34px);font-weight:900;color:#6b5b70;
+  background:#fffaf1;border-radius:20px;padding:12px 16px;margin:10px 0 18px;
+}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#answers button{
+  min-height:62px;border-radius:18px;background:#fff;border:2px solid #e5dce8;
+  font-size:20px;font-weight:700;box-shadow:0 4px 10px rgba(110,90,110,.07);
+}
+#answers button:hover{border-color:#e7a8bf;background:#fff7fa}
+#answers button:disabled{opacity:.7}
+.selected{background:#f9d7e4!important;border-color:#df91ae!important}
+#feedback{
+  min-height:36px;text-align:center;font-size:20px;font-weight:800;padding:8px;
+  color:#9b6480;
+}
+#next,.next,.back{
+  border-radius:999px;padding:13px 22px;font-weight:900;font-size:18px;
+  box-shadow:0 5px 12px rgba(120,90,110,.10);
+}
+#next{display:block;margin:12px auto 0;background:#f3b7cd}
+#next.hidden{display:none}
+.words,.chosen{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:12px 0}
+.word{
+  padding:12px 14px;border-radius:16px;background:#fff;border:2px solid #dfd7e5;
+  font-size:18px;font-weight:800;
+}
+.word:disabled{opacity:.38}
+.chosen{min-height:58px;padding:10px;background:#fff8fb;border-radius:18px;border:2px dashed #e7b5c8}
+.chosen-word{background:#f7d5e3}
+.back{background:#ddd5f1}
+.fill-question{
+  font-size:clamp(28px,6vw,38px)!important;font-weight:900;margin:18px 0;
+  line-height:1.5;text-align:center;background:#f5fbfd;border-radius:20px;padding:15px;
+}
+.passage{font-size:20px;line-height:1.7;background:#f8f6ff;border-radius:20px;padding:16px;margin:12px 0}
+.small{text-align:center;color:#a28f9a;margin:6px 0 14px}
+.hidden{display:none!important}
+@media(max-width:480px){
+  #answers{grid-template-columns:1fr 1fr}
+}
+
+</style>
+
+<style id="cute-home-v21">
+:root{
+  --pink:#e9879a;
+  --pink-soft:#f7dfe5;
+  --blue:#5269a8;
+  --cream:#fffdf8;
+  --line:#eee9e2;
+  --shadow:0 8px 24px rgba(90,75,70,.08);
+}
+body{
+  background:linear-gradient(180deg,#fff9fa 0%,#faf8f5 48%,#f7f5f2 100%) !important;
+  color:#555 !important;
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif !important;
+}
+header,.header,.topbar{
+  background:rgba(255,255,255,.88) !important;
+  border-bottom:1px solid #f0e9e7 !important;
+  box-shadow:none !important;
+}
+button,.btn,.choice,.option{
+  border-radius:18px !important;
+  box-shadow:0 3px 10px rgba(80,70,70,.06) !important;
+  font-weight:700 !important;
+}
+h1,h2,h3,.title{
+  color:var(--pink) !important;
+}
+.card,.panel,.menu-card,.stat-card,.question-card{
+  background:rgba(255,255,255,.82) !important;
+  border:1px solid rgba(235,228,222,.8) !important;
+  border-radius:24px !important;
+  box-shadow:var(--shadow) !important;
+}
+.progress,.progress-bar{
+  border-radius:999px !important;
+}
+a{color:var(--blue) !important}
+
+/* ホームのカテゴリカードを前回版っぽい2列パステルに */
+.menu-grid,.category-grid,.lesson-grid,.cards-grid{
+  gap:14px !important;
+}
+.menu-card:nth-child(4n+1),.category-grid>*:nth-child(4n+1){background:#f9d9df !important}
+.menu-card:nth-child(4n+2),.category-grid>*:nth-child(4n+2){background:#f0eef0 !important}
+.menu-card:nth-child(4n+3),.category-grid>*:nth-child(4n+3){background:#f4f1dc !important}
+.menu-card:nth-child(4n+4),.category-grid>*:nth-child(4n+4){background:#eee9f3 !important}
+
+/* 問題画面も同じ世界観 */
+.question,.quiz-card{
+  background:#fffdfa !important;
+  border-radius:26px !important;
+  box-shadow:0 10px 28px rgba(80,70,70,.08) !important;
+}
+.jp,.meaning,.translation,.question-japanese{
+  font-size:1.25em !important;
+  line-height:1.7 !important;
+}
+.next,.next-button,.continue{
+  background:#e98b9d !important;
+  color:white !important;
+  border:none !important;
+}
+
+/* iPad向け */
+@media (min-width:700px){
+  .menu-card,.category-grid>*{min-height:135px !important}
+}
+</style>
+
+
+<style id="motivation-v22">
+.motivation-top{background:rgba(255,255,255,.82);border:1px solid #eee7e3;border-radius:28px;padding:18px 18px 12px;box-shadow:0 8px 24px rgba(90,75,70,.07);margin-bottom:16px}
+.brand-row{display:flex;align-items:center;gap:12px;padding:2px 4px 14px}
+.brand-bow{width:54px;height:54px;border-radius:50%;background:#f7e7ec;display:flex;align-items:center;justify-content:center;font-size:30px}
+.brand-title{font-size:22px;font-weight:800;color:#df7189;letter-spacing:.2px}
+.brand-sub{font-size:13px;color:#777;margin-top:3px}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(250,248,246,.75);border-radius:22px;padding:10px}
+.stat{text-align:center;padding:3px 0 4px}
+.stat-icon{font-size:25px;line-height:1.1}.stat>div:nth-child(2){font-size:20px;font-weight:800;color:#555;margin-top:2px}.stat small{font-size:12px;color:#777}
+.daily-mission{margin:4px 2px 18px}
+.mission-title{font-size:20px;font-weight:800;color:#555;margin:0 0 8px}
+.mission-card{position:relative;background:rgba(255,255,255,.84);border:1px solid #eee7e3;border-radius:24px;padding:16px 16px 13px;box-shadow:0 7px 20px rgba(90,75,70,.06)}
+.mission-text{font-size:19px;font-weight:800;color:#555;margin-bottom:10px}
+.mission-badge{position:absolute;right:14px;top:14px;background:#f5b9c7;color:#a94f66;font-size:12px;font-weight:800;border-radius:999px;padding:6px 10px}
+.mission-track{height:10px;background:#eeeae7;border-radius:999px;overflow:hidden}
+.mission-fill{height:100%;width:0;background:linear-gradient(90deg,#f2a9ba,#e9879a);border-radius:999px;transition:width .3s ease}
+.mission-count{font-size:13px;color:#777;margin-top:10px}
+@media(max-width:480px){.brand-title{font-size:19px}.mission-badge{font-size:11px}.mission-text{font-size:17px}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<div id="home" class="card">
+
+<div id="motivation-top" class="motivation-top">
+  <div class="brand-row">
+    <div class="brand-bow">🎀</div>
+    <div>
+      <div class="brand-title">Michika's English</div>
+      <div class="brand-sub">みちかの えいけん ミッション</div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-icon">⭐</div><div id="stars">0</div><small>スター</small></div>
+    <div class="stat"><div class="stat-icon">🔥</div><div id="studyDays">0</div><small>学習日数</small></div>
+    <div class="stat"><div class="stat-icon">🏆</div><div id="clears">0</div><small>クリア</small></div>
+  </div>
+</div>
+<div class="daily-mission">
+  <div class="mission-title">🎀 きょうのミッション</div>
+  <div class="mission-card">
+    <div class="mission-text">5もん クリアしよう！</div>
+    <div class="mission-badge">えいけん 5きゅう</div>
+    <div class="mission-track"><div id="missionFill" class="mission-fill"></div></div>
+    <div id="missionCount" class="mission-count">0 / 5 もん</div>
+  </div>
+</div>
+<h1>🌷 みちかの英検ミッション</h1>
+<div class="sub">5きゅう ＋ 4きゅう チャレンジ Ver.5</div>
+<div class="menu">
+<button class="primary" onclick="start('vocab')">🔤<br>たんご<br><small>5もんをランダム</small></button>
+<button class="pink" onclick="start('order')">🧩<br>ならびかえ<br><small>5もんをランダム</small></button>
+<button class="green" onclick="start('fill')">✏️<br>あなうめ<br><small>5もんをランダム</small></button>
+<button onclick="start('read')">📖<br>Reading<br><small>5もんをランダム</small></button>
+<button onclick="start('listen')">🎧<br>Listening<br><small>5もんをランダム</small></button>
+</div>
+<p class="small">🎲 たくさんの問題から、毎回ちがう5もんが出るよ！<br>何回やっても新しい問題にチャレンジ✨</p>
+</div>
+<div id="quiz" class="card hidden">
+<div id="progress" class="progress"></div>
+<div id="qtype" class="qtype"></div>
+<div id="question"></div>
+<div id="jp" class="jp"></div>
+<div id="extra"></div>
+<div id="answers" class="answers"></div>
+<div id="feedback" class="feedback"></div>
+<button id="next" class="next hidden" onclick="nextQ()">つぎへ ▶</button>
+<button class="back" onclick="goHome()">メニューにもどる</button>
+</div>
+</div>
+<script>
+const BANK={"vocab": [["あいにいく", "visit", "borrow", "receive"], ["もらう", "receive", "return", "prepare"], ["よういする", "prepare", "practice", "choose"], ["もっていく", "carry", "collect", "protect"], ["かしてもらう", "borrow", "choose", "follow"], ["えらぶ", "choose", "decide", "arrive"], ["きめる", "decide", "forget", "invite"], ["れんしゅうする", "practice", "remember", "continue"], ["おもいだす", "remember", "return", "happen"], ["つづける", "continue", "prepare", "visit"], ["あつめる", "collect", "carry", "borrow"], ["もどってくる", "return", "receive", "choose"], ["いる", "need", "happen", "follow"], ["きく", "ask", "answer", "wait"], ["こたえる", "answer", "ask", "follow"], ["まつ", "wait", "arrive", "leave"], ["おこる・おきる", "happen", "remember", "decide"], ["まもる", "protect", "practice", "prepare"], ["ついてくる", "follow", "visit", "return"], ["はなす", "speak", "listen", "write"], ["おとを きく", "listen", "speak", "watch"], ["みせる", "show", "bring", "tell"], ["つれてくる", "bring", "take", "carry"], ["つれていく", "take", "bring", "visit"], ["みつける", "find", "lose", "keep"], ["なくす", "lose", "find", "keep"], ["たすける", "help", "hope", "happen"], ["すむ", "live", "leave", "love"], ["はなれる", "leave", "live", "arrive"], ["はじまる", "start", "finish", "stop"], ["おわる", "finish", "start", "continue"], ["つかう", "use", "make", "take"], ["つくる", "make", "use", "take"], ["かう", "buy", "bring", "sell"], ["うる", "sell", "buy", "send"], ["おくる", "send", "bring", "receive"], ["あげる", "give", "get", "take"], ["もらう", "get", "give", "keep"], ["もっている", "keep", "leave", "lose"], ["すき", "like", "love", "need"], ["だいすき", "love", "like", "live"], ["すきではない", "dislike", "like", "love"], ["のぞむ", "hope", "help", "happen"], ["おもう", "think", "know", "feel"], ["しっている", "know", "think", "remember"], ["かんじる", "feel", "think", "look"], ["よく みる", "look", "watch", "see"], ["みえる", "see", "look", "show"], ["テレビなどを みる", "watch", "see", "look"], ["よむ", "read", "write", "speak"], ["かく", "write", "read", "send"], ["はなす", "talk", "tell", "ask"], ["つたえる", "tell", "talk", "answer"], ["はじめる", "begin", "finish", "continue"], ["やめる", "stop", "start", "stay"], ["すごす", "stay", "leave", "live"], ["まつ", "wait", "want", "hope"], ["ほしい", "want", "need", "hope"], ["ひつようとする", "need", "want", "use"], ["おぼえている", "remember", "forget", "think"], ["わすれる", "forget", "remember", "lose"], ["みつける", "find", "look", "choose"], ["えらぶ", "pick", "choose", "take"], ["きめる", "decide", "choose", "hope"], ["せつめいする", "explain", "answer", "ask"], ["しつもんする", "question", "answer", "ask"], ["こたえる", "answer", "question", "ask"], ["れんしゅうする", "practice", "play", "study"], ["べんきょうする", "study", "learn", "teach"], ["おしえる", "teach", "learn", "study"], ["まなぶ", "learn", "teach", "remember"], ["りょこうする", "travel", "visit", "move"], ["うごく・ひっこす", "move", "travel", "stay"], ["つく", "arrive", "leave", "return"], ["しゅっぱつする", "leave", "arrive", "return"], ["あう", "meet", "visit", "join"], ["さんかする", "join", "meet", "follow"], ["たのしむ", "enjoy", "like", "want"], ["たのしみに まつ", "look forward to", "look", "wait"], ["たすける", "help", "ask", "show"], ["でんわする", "call", "tell", "talk"], ["りょうりする", "cook", "make", "eat"], ["たべる", "eat", "drink", "cook"], ["のむ", "drink", "eat", "bring"], ["ねる", "sleep", "stay", "wake"], ["おきる", "wake", "sleep", "start"], ["はしる", "run", "walk", "jump"], ["あるく", "walk", "run", "move"], ["およぐ", "swim", "run", "walk"], ["あそぶ", "play", "practice", "enjoy"], ["はたらく", "work", "study", "help"], ["はたらく・動く", "work", "move", "walk"], ["すんでいる", "live", "stay", "leave"], ["そうじする", "clean", "wash", "cook"], ["あらう", "wash", "clean", "use"], ["きる", "wear", "put", "take"], ["つかう", "use", "wear", "need"], ["もっている", "have", "get", "keep"], ["もつ", "hold", "keep", "carry"], ["わすれないようにする", "remember", "forget", "keep"], ["かりる", "borrow", "lend", "buy"], ["かす", "lend", "borrow", "give"], ["かえす", "return", "borrow", "give"], ["とどく", "arrive", "reach", "leave"], ["とどく・つく", "reach", "arrive", "return"], ["えらぶ", "choose", "find", "pick"], ["じゅんびする", "prepare", "practice", "plan"], ["けいかくする", "plan", "prepare", "decide"], ["やくそくする", "promise", "plan", "hope"], ["やくそく", "promise", "plan", "answer"], ["ひつようなもの", "need", "want", "hope"], ["もんだい", "problem", "question", "answer"], ["こたえ", "answer", "question", "problem"], ["りゆう", "reason", "because", "problem"], ["すぐに", "soon", "early", "late"], ["あとで", "later", "early", "soon"], ["いつも", "always", "usually", "sometimes"], ["たいてい", "usually", "always", "never"], ["ときどき", "sometimes", "always", "usually"], ["けっして〜ない", "never", "always", "often"], ["もう すでに", "already", "still", "yet"], ["まだ", "still", "already", "yet"], ["まだ〜していない", "yet", "already", "still"], ["あう", "meet", "make", "move"], ["つかう", "use", "used", "uses"], ["つくる", "make", "makes", "making"], ["たすける", "help", "helps", "helping"], ["まなぶ", "learn", "teach", "study"], ["よむ", "read", "ride", "write"], ["かく", "write", "read", "watch"], ["きく", "listen", "look", "watch"], ["はなす", "speak", "tell", "say"], ["いう", "say", "see", "speak"], ["みせる", "show", "see", "look"], ["さがす", "look for", "look at", "look after"], ["みつける", "find", "finish", "follow"], ["まつ", "wait", "want", "walk"], ["あるく", "walk", "work", "wash"], ["はしる", "run", "ride", "read"], ["およぐ", "swim", "swing", "sleep"], ["ねる", "sleep", "speak", "stay"], ["おきる", "get up", "get on", "get off"], ["かう", "buy", "bring", "build"], ["うる", "sell", "send", "save"], ["もらう", "get", "give", "go"], ["もつ", "have", "has", "had"], ["もってくる", "bring", "take", "buy"], ["もっていく", "take", "bring", "keep"], ["かりる", "borrow", "lend", "bring"], ["かす", "lend", "borrow", "leave"], ["かえす", "return", "remember", "receive"], ["わすれる", "forget", "finish", "follow"], ["おぼえている", "remember", "repeat", "return"], ["はじめる", "start", "stay", "stop"], ["おわる", "finish", "follow", "find"], ["はなれる", "leave", "live", "like"], ["つく", "arrive", "receive", "reach"], ["うけとる", "receive", "return", "remember"], ["えらぶ", "choose", "change", "check"], ["きめる", "decide", "describe", "deliver"], ["じゅんびする", "prepare", "practice", "promise"], ["れんしゅうする", "practice", "prepare", "protect"], ["おもう", "think", "thank", "teach"], ["しっている", "know", "show", "keep"], ["しるようになる", "learn", "leave", "listen"], ["ほしい", "want", "wait", "watch"], ["ひつようとする", "need", "meet", "mean"], ["すき", "like", "look", "live"], ["だいすき", "love", "leave", "laugh"], ["たのしむ", "enjoy", "enter", "explain"], ["しつもんする", "ask", "answer", "arrive"], ["こたえる", "answer", "ask", "agree"], ["せつめいする", "explain", "expect", "exercise"], ["よぶ", "call", "carry", "catch"], ["でんわする", "call", "close", "change"], ["おとをきく", "listen", "hear", "look"], ["みえる", "see", "watch", "look"], ["よくみる", "look", "see", "watch"], ["テレビなどをみる", "watch", "look", "see"], ["すぐに", "soon", "still", "sometimes"], ["ときどき", "sometimes", "always", "never"], ["いつも", "always", "already", "often"], ["たいてい", "usually", "really", "early"], ["もうすでに", "already", "always", "yet"], ["まだ", "still", "soon", "already"], ["あとで", "later", "early", "never"], ["とても", "very", "many", "much"], ["たくさんの", "many", "much", "few"], ["たくさんの（数えられない）", "much", "many", "few"], ["ほとんどない", "few", "many", "much"], ["いっしょに", "together", "between", "before"], ["まえに", "before", "after", "during"], ["あとに", "after", "before", "until"], ["〜のあいだ", "during", "between", "before"], ["〜のとなり", "next to", "nearby", "between"], ["〜のあいだに", "between", "during", "behind"]], "order": [["あなたは どこに すんでいますか？", "Where do you live?"], ["あなたは ほうかごに なにを しますか？", "What do you do after school?"], ["あなたは どんな たべものが すきですか？", "What food do you like?"], ["あなたは だれと こうえんへ いきましたか？", "Who did you go to the park with?"], ["かれは しゅうまつに ともだちを しょうたいしました。", "He invited his friend on the weekend."], ["わたしは まいにち えいごを れんしゅうします。", "I practice English every day."], ["わたしは きのう おばあちゃんを おとずれました。", "I visited my grandmother yesterday."], ["かのじょは きのう てれびを みませんでした。", "She did not watch TV yesterday."], ["あなたは いつ えきに つきますか？", "When do you arrive at the station?"], ["あなたは どのくらい えいごを べんきょうしますか？", "How long do you study English?"], ["わたしたちは らいしゅう おばあちゃんを おとずれます。", "We will visit our grandmother next week."], ["わたしの あには りょうりが じょうずです。", "My brother is good at cooking."], ["わたしは あした ともだちと こうえんへ いきます。", "I will go to the park with my friend tomorrow."], ["かれは まいにち がっこうへ あるいて いきます。", "He walks to school every day."], ["かのじょは いま ほんを よんでいます。", "She is reading a book now."], ["わたしたちは きのう えいがを みました。", "We watched a movie yesterday."], ["あなたは その ほんを よみましたか？", "Did you read the book?"], ["あなたは どの ほんを えらびますか？", "Which book will you choose?"], ["わたしは かさを もっていくのを わすれました。", "I forgot to take my umbrella."], ["トムは なぜ きょう がっこうへ いきませんか？", "Why doesn't Tom go to school today?"], ["あなたは だれに その てがみを おくりましたか？", "Who did you send the letter to?"], ["わたしは しゅくだいを してから ねました。", "I went to bed after doing my homework."], ["わたしは まいにち えいごを べんきょうします。", "I study English every day."], ["かのじょは まいにち がっこうへ いきます。", "She goes to school every day."], ["わたしたちは こうえんで あそびます。", "We play in the park."], ["かれは あさ 7じに おきます。", "He gets up at seven."], ["わたしは きのう テレビを みました。", "I watched TV yesterday."], ["かのじょは ほんを よんでいます。", "She is reading a book."], ["わたしたちは いま ひるごはんを たべています。", "We are eating lunch now."], ["あなたは えいごを はなせますか。", "Can you speak English?"], ["あなたは いぬが すきですか。", "Do you like dogs?"], ["かれは きのう がっこうへ いきました。", "He went to school yesterday."], ["わたしは 7じに あさごはんを たべます。", "I eat breakfast at seven."], ["かのじょは ピアノを ひくことが できます。", "She can play the piano."], ["わたしたちは らいしゅう おばあちゃんに あいます。", "We will see Grandma next week."], ["ここで まってください。", "Please wait here."], ["ドアを あけてください。", "Please open the door."], ["いっしょに こうえんへ いきましょう。", "Let's go to the park."], ["わたしは きのう つかれました。", "I was tired yesterday."], ["テーブルの うえに りんごが 3つ あります。", "There are three apples on the table."], ["あなたは どこに すんでいますか。", "Where do you live?"], ["あなたは なにを たべたいですか。", "What do you want to eat?"]], "fill": [["I ___ soccer every day.", "play", "plays", "playing"], ["She ___ English every day.", "studys", "study", "studying"], ["He ___ TV every day.", "watches", "watch", "watching"], ["We ___ our grandmother every day.", "visit", "visits", "visiting"], ["They ___ basketball every day.", "play", "plays", "playing"], ["Tom ___ to school every day.", "go", "gos", "going"], ["My sister ___ music every day.", "likes", "like", "likeing"], ["Ken ___ a dog every day.", "have", "haves", "haveing"], ["I ___ a new book every day.", "want", "wants", "wanting"], ["She ___ a pencil every day.", "needs", "need", "needing"], ["___ you like dogs?", "Do", "Does", "Are"], ["___ she play tennis?", "Does", "Do", "Is"], ["My brother ___ not like fish.", "does", "do", "is"], ["We ___ going to the park now.", "are", "am", "is"], ["I ___ tired yesterday.", "was", "were", "am"], ["They ___ at home last night.", "were", "was", "are"], ["I have ___ umbrella.", "an", "a", "the"], ["She has ___ new bag.", "a", "an", "the"], ["This is ___ apple.", "an", "a", "the"], ["Tom is ___ than Ken.", "taller", "tall", "tallest"], ["This book is ___ than that one.", "more interesting", "interesting", "most interesting"], ["I was tired, ___ I went to bed early.", "so", "but", "or"], ["I stayed home ___ it was raining.", "because", "but", "or"], ["She can ___ the piano.", "play", "plays", "playing"], ["I want ___ a new book.", "to buy", "buy", "buying"], ["We ___ lunch at twelve yesterday.", "ate", "eat", "eats"], ["He ___ to the library last Sunday.", "went", "go", "goes"], ["There ___ two books on the desk.", "are", "is", "do"], ["There ___ a cat under the table.", "is", "are", "do"], ["Have you ___ been to Kyoto?", "ever", "never", "yet"], ["I have ___ finished my homework.", "already", "still", "never"], ["She is interested ___ music.", "in", "on", "at"], ["Please ___ me your pencil.", "give", "gives", "giving"], ["If it is sunny tomorrow, we ___ play outside.", "will", "did", "are"], ["When I am hungry, I ___ lunch.", "eat", "ate", "eating"], ["Let's ___ to the park.", "go", "goes", "going"], ["Would you like ___ tea?", "some", "any", "many"], ["How ___ books do you have?", "many", "much", "often"], ["How ___ water do you drink?", "much", "many", "often"], ["I don't have ___ money.", "any", "some", "many"], ["There are ___ apples in the box.", "some", "much", "any"], ["She ___ her homework before dinner yesterday.", "finished", "finish", "finishes"], ["We ___ English for two years.", "have studied", "studied", "study"], ["I ___ never seen snow.", "have", "has", "am"], ["He has ___ to the store.", "gone", "go", "went"], ["I am good ___ cooking.", "at", "in", "on"], ["Thank you ___ your help.", "for", "to", "at"], ["She is afraid ___ dogs.", "of", "for", "at"], ["I am looking forward ___ the trip.", "to", "for", "at"], ["I ___ breakfast at seven.", "eat", "eats", "eating"], ["She ___ to school by bus.", "goes", "go", "going"], ["They ___ soccer after school.", "play", "plays", "playing"], ["He ___ his homework every day.", "does", "do", "doing"], ["My mother ___ dinner every evening.", "cooks", "cook", "cooking"], ["We ___ English on Mondays.", "study", "studies", "studying"], ["Ken ___ a bike to the park.", "rides", "ride", "riding"], ["I ___ TV after dinner.", "watch", "watches", "watching"], ["She ___ two brothers.", "has", "have", "having"], ["I ___ a dog at home.", "have", "has", "having"], ["___ you like music?", "Do", "Does", "Are"], ["___ he play tennis?", "Does", "Do", "Is"], ["___ they happy today?", "Are", "Is", "Do"], ["They ___ at school yesterday.", "were", "was", "are"], ["We ___ at home last Sunday.", "were", "was", "are"], ["There ___ a book on the desk.", "is", "are", "do"], ["There ___ three apples in the box.", "are", "is", "does"], ["I can ___ fast.", "run", "runs", "running"], ["We want ___ pizza.", "to eat", "eat", "eating"], ["He wants ___ a new bag.", "to buy", "buy", "buying"], ["I like ___ books.", "reading", "read", "reads"], ["She likes ___ pictures.", "drawing", "draw", "draws"], ["Please ___ the door.", "open", "opens", "opening"], ["Please ___ me your name.", "tell", "tells", "telling"], ["Let's ___ lunch.", "have", "has", "having"], ["I ___ to the library last Sunday.", "went", "go", "goes"], ["She ___ breakfast this morning.", "ate", "eat", "eats"], ["They ___ soccer yesterday.", "played", "play", "plays"], ["He ___ a new book last week.", "bought", "buy", "buys"], ["I am ___ now.", "studying", "study", "studies"], ["She is ___ a letter.", "writing", "write", "writes"], ["They are ___ in the park.", "playing", "play", "plays"], ["We are ___ dinner.", "eating", "eat", "eats"], ["I have ___ my homework.", "finished", "finish", "finishes"], ["She has ___ to the store.", "gone", "go", "went"], ["Have you ___ seen snow?", "ever", "never", "already"], ["I have ___ been to Okinawa.", "never", "ever", "yet"], ["I am good ___ English.", "at", "in", "on"], ["I am interested ___ music.", "in", "on", "at"], ["I went to bed early ___ I was tired.", "because", "but", "or"], ["I was tired, ___ I went to bed.", "so", "but", "or"], ["It was raining, ___ I stayed home.", "so", "but", "or"], ["I like cats, ___ I like dogs too.", "and", "but", "or"], ["If it is sunny, we ___ play outside.", "will", "did", "are"], ["Would you like ___ water?", "some", "any", "many"], ["Do you have ___ questions?", "any", "some", "much"], ["How ___ apples do you have?", "many", "much", "often"], ["There are ___ books on the desk.", "some", "much", "any"], ["This bag is ___ than that one.", "bigger", "big", "biggest"], ["This is the ___ dog in the class.", "biggest", "bigger", "big"], ["English is ___ than math for me.", "easier", "easy", "easiest"]], "read": [["Mika has a soccer game on Saturday. She gets up at seven and eats breakfast with her family. The game starts at nine.", "Mikaは なんじに おきますか？", "7じ", "8じ", "9じ"], ["Ken likes animals. He has a dog named Pochi. Every morning, Ken walks with Pochi before school.", "Kenは だれと さんぽしますか？", "Pochi", "おとうさん", "ともだち"], ["Anna wants to buy a birthday present for her mother. She goes to a store after school and chooses a blue bag.", "Annaは なにを えらびましたか？", "あおい かばん", "あかい くつ", "ほん"], ["It is raining today. Tom cannot play baseball outside, so he stays home and reads a book.", "Tomは なぜ そとで やきゅうを しませんか？", "あめだから", "さむいから", "いそがしいから"], ["Lucy gets a letter from her friend in Canada. She is very happy and wants to write back this weekend.", "Lucyは どこから てがみを もらいましたか？", "カナダ", "アメリカ", "イギリス"], ["Emma usually walks to school, but today she is late because she missed the bus. Her mother drives her to school.", "Emmaは きょう なぜ おくれましたか？", "バスに のりおくれたから", "ねぼうしたから", "あめだから"], ["David wants to make a cake for his sister. He needs eggs, milk, flour, and sugar. He goes to the supermarket with his father.", "Davidは だれと スーパーへ いきましたか？", "おとうさん", "おかあさん", "おにいさん"], ["Sarah finished her homework before dinner, so she had time to play a video game. Her brother was still doing his homework.", "Sarahは いつ しゅくだいを おえましたか？", "ばんごはんの まえ", "ばんごはんの あと", "あさ"], ["A: What did you do yesterday? B: I visited my grandmother. We cooked dinner together and watched a movie.", "Bは きのう なにを しましたか？", "おばあちゃんを おとずれた", "ともだちと あそんだ", "えいがを ひとりで みた"], ["The library closes at six on weekdays. On Saturday, it closes at four. Mike wants to go there after school on Friday.", "Mikeは きんようびに なんじまで としょかんに いられますか？", "6じ", "4じ", "7じ"], ["On Sunday, Yuki goes to the park with her brother. They play soccer in the morning and eat lunch under a big tree. In the afternoon, they go home.", "Yukiは だれと こうえんへ いきましたか？", "おとうと", "おとうさん", "ともだち"], ["Jim has a new bike. He rides it to the store with his father. They buy milk and bread, then go home before dinner.", "Jimは なにで おみせへ いきましたか？", "じてんしゃ", "バス", "くるま"], ["Mary wants to make cookies. She needs butter, sugar, eggs, and flour. Her mother helps her in the kitchen.", "Maryは だれと クッキーを つくりますか？", "おかあさん", "おとうさん", "おねえさん"], ["It is very cold this morning, so Alex wears a warm coat and a hat. He walks to school with his friend.", "Alexは なにを きていますか？", "あたたかい コート", "Tシャツ", "みずぎ"], ["Nina has piano practice at five. She finishes her homework at four and leaves home at four thirty.", "Ninaは なんじに いえを でますか？", "4じ30ぷん", "4じ", "5じ"], ["Ben wants to see a movie on Saturday, but the tickets are sold out. He decides to play basketball with his friends instead.", "Benは けっきょく なにを しますか？", "バスケットボール", "えいが", "サッカー"], ["Kate's grandmother lives in Osaka. Kate visits her every summer. They cook together and look at old pictures.", "おばあちゃんは どこに すんでいますか？", "おおさか", "とうきょう", "きょうと"], ["Sam forgot his lunch at home. His mother brings it to school at noon, so Sam can eat with his friends.", "Samの おかあさんは いつ おべんとうを もってきますか？", "12じ", "11じ", "1じ"], ["Lisa studies English on Monday and Wednesday. On Friday, she practices piano. She does not have lessons on Tuesday.", "Lisaは いつ えいごを べんきょうしますか？", "げつようびと すいようび", "かようびと きんようび", "まいにち"], ["Paul wants to buy a gift for his sister. He goes to a shop and chooses a small pink bag because she likes pink.", "Paulは なぜ ピンクの かばんを えらびましたか？", "いもうとが ピンクが すきだから", "やすいから", "おおきいから"]], "listen": [["Hello, this is Yuki. I will meet you at the library at three.", "Yukiは どこで あいますか？", "としょかん", "がっこう", "こうえん"], ["Good morning! Please bring your notebook and a pencil to class.", "なにを もっていきますか？", "ノートと えんぴつ", "かばんと ほん", "みずと おべんとう"], ["I like apples, but my sister likes oranges.", "おねえさんは なにが すきですか？", "オレンジ", "りんご", "バナナ"], ["We are going to the museum at ten tomorrow.", "いつ はくぶつかんへ いきますか？", "あした 10じ", "きょう 10じ", "あした 9じ"], ["Please wait for me in front of the station.", "どこで まちますか？", "えきの まえ", "えきの うしろ", "こうえん"], ["The bus leaves at eight. Please be at the bus stop ten minutes early.", "バスは なんじに でますか？", "8じ", "7じ30ぷん", "8じ30ぷん"], ["I bought a red pencil case because my old one was broken.", "なぜ あたらしい ふでばこを かいましたか？", "ふるいのが こわれたから", "あかが すきだから", "なくしたから"], ["My father is cooking dinner now. My mother is setting the table.", "おとうさんは いま なにを していますか？", "ばんごはんを つくっている", "テーブルを かたづけている", "ほんを よんでいる"], ["Tomorrow is Sunday. We are going to the zoo in the morning.", "いつ どうぶつえんへ いきますか？", "あしたの あさ", "きょうの あさ", "あしたの よる"], ["Please call me after you get home.", "いつ でんわしますか？", "いえに ついた あと", "がっこうに ついた あと", "あさ"]]};
+
+function pickFive(t){
+  const pool=shuffle([...BANK[t]]);
+  return pool.slice(0,Math.min(5,pool.length));
+}
+
+
+let mode='',items=[],i=0,score=0,locked=false,chosen=[];
+
+
+const MOTIVATION_KEY='michikaEnglishMotivation_v1';
+function getMotivation(){
+  try{
+    return JSON.parse(localStorage.getItem(MOTIVATION_KEY)) || {stars:0,clears:0,days:[]};
+  }catch(e){ return {stars:0,clears:0,days:[]}; }
+}
+function saveMotivation(s){ localStorage.setItem(MOTIVATION_KEY,JSON.stringify(s)); }
+function markStudyDay(){
+  const s=getMotivation(), d=new Date().toISOString().slice(0,10);
+  if(!s.days.includes(d)) s.days.push(d);
+  saveMotivation(s);
+}
+function updateMotivation(){
+  const s=getMotivation();
+  const stars=document.getElementById('stars'), days=document.getElementById('studyDays'), clears=document.getElementById('clears');
+  if(stars) stars.textContent=s.stars;
+  if(days) days.textContent=s.days.length;
+  if(clears) clears.textContent=s.clears;
+  const done=Math.min(score,5);
+  const fill=document.getElementById('missionFill'), count=document.getElementById('missionCount');
+  if(fill) fill.style.width=(done/5*100)+'%';
+  if(count) count.textContent=done+' / 5 もん';
+}
+
+function shuffle(a){
+  const arr=[...a];
+  for(let n=arr.length-1;n>0;n--){
+    const j=Math.floor(Math.random()*(n+1));
+    [arr[n],arr[j]]=[arr[j],arr[n]];
+  }
+  return arr;
+}
+
+function start(t){
+  markStudyDay();
+  mode=t;
+  score=0;
+  i=0;
+  locked=false;
+  chosen=[];
+  // ここで5問だけを一度選び、その後はこの5問を順番に使う
+  items=shuffle([...BANK[t]]).slice(0,5);
+
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  document.getElementById('next').onclick=nextQ;
+  show();
+}
+
+function goHome(){
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('home').classList.remove('hidden');
+  updateMotivation();
+}
+
+function show(){
+  locked=false;
+  chosen=[];
+  const q=items[i];
+  if(!q){goHome();return;}
+
+  document.getElementById('progress').textContent=(i+1)+' / '+items.length+' もん';
+  document.getElementById('feedback').textContent='';
+  document.getElementById('next').classList.add('hidden');
+  document.getElementById('next').textContent='つぎへ ▶';
+  document.getElementById('answers').innerHTML='';
+  document.getElementById('extra').innerHTML='';
+  document.getElementById('jp').classList.remove('fill-jp');
+
+  const labels={
+    vocab:'🔤 たんご',
+    order:'🧩 ならびかえ',
+    fill:'✏️ あなうめ',
+    read:'📖 Reading',
+    listen:'🎧 Listening'
+  };
+  document.getElementById('qtype').textContent=labels[mode];
+
+  if(mode==='vocab') vocab(q);
+  else if(mode==='order') order(q);
+  else if(mode==='fill') fill(q);
+  else if(mode==='read') read(q);
+  else listen(q);
+}
+
+function choices(arr,ans,pool){
+  const box=document.getElementById('answers');
+  let options=[...arr];
+  if(pool){
+    const extra=shuffle(pool.filter(x=>x!==ans && !options.includes(x)))[0];
+    if(extra) options.push(extra);
+  }
+  shuffle(options.slice(0,4)).forEach(x=>{
+    const b=document.createElement('button');
+    b.textContent=x;
+    b.onclick=()=>answer(x===ans,b,ans);
+    box.appendChild(b);
+  });
+}
+
+function answer(ok,b,ans){
+  if(locked)return;
+  locked=true;
+  document.querySelectorAll('#answers button').forEach(x=>x.disabled=true);
+
+  if(ok){
+    score++;
+    const ms=getMotivation(); ms.stars++; saveMotivation(ms); updateMotivation();
+    b.classList.add('selected');
+    document.getElementById('feedback').textContent='🎉 Great! せいかい！';
+  }else{
+    document.getElementById('feedback').textContent='💡 おしい！ こたえは「'+ans+'」';
+  }
+
+  const next=document.getElementById('next');
+  next.textContent='つぎへ ▶';
+  next.classList.remove('hidden');
+}
+
+function vocab(q){
+  document.getElementById('question').textContent='この にほんごは えいごで どれ？';
+  document.getElementById('jp').textContent=q[0];
+  choices([q[1],q[2],q[3]],q[1], BANK.vocab.map(x=>x[1]));
+}
+
+function fill(q){
+  document.getElementById('question').textContent='✏️ あなを うめよう！';
+  const jp=document.getElementById('jp');
+  jp.classList.add('fill-jp');
+  jp.textContent='';
+  choices([q[1],q[2],q[3]],q[1], BANK.fill.map(x=>x[1]));
+  const p=document.createElement('div');
+  p.className='fill-question';
+  p.textContent=q[0];
+  document.getElementById('extra').appendChild(p);
+}
+
+function read(q){
+  document.getElementById('question').textContent='ぶんしょうを よんで こたえよう！';
+  document.getElementById('jp').textContent=q[1];
+  const p=document.createElement('div');
+  p.className='passage';
+  p.textContent=q[0];
+  document.getElementById('extra').appendChild(p);
+  choices([q[2],q[3],q[4]],q[2]);
+}
+
+function listen(q){
+  document.getElementById('question').textContent='きいて こたえよう！';
+  document.getElementById('jp').textContent=q[1];
+  const p=document.createElement('button');
+  p.className='next';
+  p.textContent='▶️ おとを きく';
+  p.onclick=()=>speak(q[0]);
+  document.getElementById('extra').appendChild(p);
+  choices([q[2],q[3],q[4]],q[2]);
+}
+
+function speak(s){
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(s);
+    u.lang='en-US';
+    u.rate=.85;
+    speechSynthesis.speak(u);
+  }
+}
+
+function order(q){
+  document.getElementById('question').textContent='えいごを ただしい じゅんばんに ならべよう！';
+  document.getElementById('jp').textContent=q[0];
+
+  const target=q[1].replace(/[.?]$/,'').trim().split(/\s+/);
+  const bank=document.createElement('div');
+  bank.className='words';
+  const chosenBox=document.createElement('div');
+  chosenBox.className='chosen';
+
+  const undo=document.createElement('button');
+  undo.className='back';
+  undo.textContent='↩️ 1つもどす';
+
+  const go=document.createElement('button');
+  go.className='next';
+  go.textContent='GO！こたえあわせ';
+
+  document.getElementById('extra').append(chosenBox,undo,bank,go);
+
+  undo.onclick=()=>{
+    if(locked || chosen.length===0)return;
+    const last=chosen.pop();
+    const selected=[...chosenBox.querySelectorAll('button')];
+    if(selected.length)selected[selected.length-1].remove();
+
+    // 同じ単語が複数ある場合も、最後に選んだボタンを正しく戻す
+    const used=[...chosen];
+    const candidates=[...bank.querySelectorAll('button')];
+    const counts={};
+    used.forEach(w=>counts[w]=(counts[w]||0)+1);
+    const seen={};
+    candidates.forEach(b=>{
+      const w=b.textContent;
+      seen[w]=(seen[w]||0)+1;
+      b.disabled=seen[w] <= (counts[w]||0);
+    });
+  };
+
+  shuffle(target).forEach(w=>{
+    const b=document.createElement('button');
+    b.className='word';
+    b.textContent=w;
+    b.onclick=()=>{
+      if(locked)return;
+      b.disabled=true;
+      chosen.push(w);
+
+      const c=document.createElement('button');
+      c.className='word chosen-word';
+      c.textContent=w;
+      c.onclick=()=>{
+        if(locked)return;
+        const n=chosen.lastIndexOf(w);
+        if(n>=0)chosen.splice(n,1);
+        b.disabled=false;
+        c.remove();
+      };
+      chosenBox.appendChild(c);
+    };
+    bank.appendChild(b);
+  });
+
+  go.onclick=()=>{
+    if(locked)return;
+    const ok=chosen.join(' ')===target.join(' ');
+    locked=true;
+    if(ok){
+      score++;
+      document.getElementById('feedback').textContent='🎉 Great! せいかい！';
+    }else{
+      document.getElementById('feedback').textContent='💡 おしい！ こたえは「'+target.join(' ')+'」';
+    }
+    document.querySelectorAll('#extra button').forEach(b=>{if(b!==go)b.disabled=true;});
+    go.textContent='つぎへ ▶';
+    go.classList.add('next-ready');
+    go.onclick=nextQ;
+    document.getElementById('next').classList.add('hidden');
+  };
+}
+
+function nextQ(){
+  if(!locked)return;
+  if(i < items.length-1){
+    i++;
+    show();
+    return;
+  }
+  document.getElementById('question').textContent='🎊 おつかれさま！';
+  const ms=getMotivation(); ms.clears++; saveMotivation(ms); updateMotivation();
+  document.getElementById('jp').textContent=score+' / '+items.length+' もん せいかい！';
+  document.getElementById('answers').innerHTML='<div class="feedback">ミチカ、よくがんばったね💗</div>';
+  document.getElementById('extra').innerHTML='';
+  const next=document.getElementById('next');
+  next.textContent='つぎへ ▶';
+  next.classList.remove('hidden');
+  next.onclick=goHome;
+}
+
+updateMotivation();
+</script>
+</body>
+</html>
